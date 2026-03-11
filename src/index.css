@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-red: #ff3131;
+  --color-neon-pink: #ff00ff;
+  --color-neon-purple: #bc13fe;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-white min-h-screen overflow-x-hidden;
+    background-image: radial-gradient(circle at 50% 50%, #1a0000 0%, #000000 100%);
+  }
+}
+
+@layer components {
+  .neon-border-red {
+    box-shadow: 0 0 5px #ff3131, 0 0 10px #ff3131, 0 0 15px #ff3131;
+    border: 1px solid #ff3131;
+  }
+  
+  .neon-border-pink {
+    box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff;
+    border: 1px solid #ff00ff;
+  }
+
+  .neon-text-red {
+    text-shadow: 0 0 5px #ff3131, 0 0 10px #ff3131;
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkle-anim var(--duration) linear infinite;
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-anim {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
